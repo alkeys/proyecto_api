@@ -1,0 +1,20 @@
+CREATE TABLE persona (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  apellido VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE pais (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  id_persona INT NOT NULL,
+  CONSTRAINT fk_pais_persona
+    FOREIGN KEY (id_persona) REFERENCES persona(id)
+    ON DELETE CASCADE
+);
+
+CREATE TABLE tareas (
+  id SERIAL PRIMARY KEY,
+  titulo VARCHAR(255) NOT NULL UNIQUE,
+  completada BOOLEAN DEFAULT false
+);

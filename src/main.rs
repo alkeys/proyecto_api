@@ -5,7 +5,6 @@ mod controller;
 mod config;
 mod repository;
 
-//cambiar por los controllers que tengas
 use controller::pais_controller::pais_router;
 use controller::persona_controller::persona_router;
 
