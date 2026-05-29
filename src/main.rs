@@ -5,6 +5,7 @@ mod controller;
 mod config;
 mod repository;
 
+
 use dotenvy::dotenv;
 
 // cambiar por los controllers que tengas
@@ -12,6 +13,8 @@ use controller::vehiculo_controller::vehiculo_router;
 use controller::reparaciones_controller::reparacion_router;
 use controller::servicios_controller::servicios_router;
 use controller::propietario_controller::propietario_router  ;
+use controller::mecanicos_controller::mecanicos_router;
+
 
 use config::config::crear_pool;
 
@@ -38,10 +41,17 @@ async fn main() {
 
 // unir todos los routers de la API
 fn unificar_routers(pool: sqlx::PgPool) -> axum::Router {
+
+    let vehiculo_pool = pool.clone();
+    let reparacion_pool = pool.clone();
+    let propietario_pool = pool.clone();
+    let servicios_pool = pool.clone();
+    let mecanicos_pool = pool.clone();
+
     axum::Router::new()
-        .merge(vehiculo_router(pool.clone()))
-        .merge(reparacion_router(pool.clone()))
-        .merge(propietario_router(pool.clone()))
-        .merge(servicios_router(pool))
-        
+        .merge(vehiculo_router(vehiculo_pool))
+        .merge(reparacion_router(reparacion_pool))
+        .merge(propietario_router(propietario_pool))
+        .merge(servicios_router(servicios_pool))
+        .merge(mecanicos_router(mecanicos_pool))
 }
